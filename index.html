@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework: Hospitals & Insurance Vocabulary</title>
+    <style>
+        /* ── Reset & base (medical theme) ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #0a1c2f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .presentation {
+            max-width: 1100px;
+            width: 100%;
+            background: #f4f8fc;
+            border-radius: 28px;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #c0d0e0;
+            overflow: hidden;
+            position: relative;
+            border: 6px solid #b0c8d8;
+        }
+
+        .slides-wrapper {
+            position: relative;
+            min-height: 480px;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px 48px 32px;
+            animation: fadeSlide 0.35s ease;
+            background: #f4f8fc;
+        }
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 3px double #b0c8d8;
+            padding-bottom: 12px;
+        }
+
+        .slide-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a2a3a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .slide-title span {
+            background: #d0e0ec;
+            padding: 2px 16px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a4a5a;
+            margin-left: 6px;
+        }
+
+        .slide-content {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #0a2a3a;
+        }
+        .slide-content p {
+            margin-bottom: 14px;
+        }
+
+        /* ── Vocabulary sections ── */
+        .vocab-section {
+            margin-bottom: 20px;
+        }
+        .vocab-section h3 {
+            font-size: 18px;
+            color: #0a2a3a;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #d0e0ec;
+            padding-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .vocab-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+            margin: 10px 0 6px;
+        }
+        .vocab-row {
+            background: white;
+            border-radius: 14px;
+            padding: 10px 16px;
+            box-shadow: 0 2px 8px rgba(0, 30, 50, 0.06);
+            border-left: 5px solid #1a6a8a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.15s;
+            border: 1px solid #dce8f0;
+        }
+        .vocab-row:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 14px rgba(0, 30, 50, 0.10);
+        }
+        .vocab-en {
+            font-weight: 600;
+            color: #0a2a3a;
+        }
+        .vocab-ru {
+            color: #2a5a6a;
+            font-size: 15px;
+            background: #e8f0f6;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #d0dce6;
+            text-align: right;
+            margin-left: 12px;
+            white-space: nowrap;
+        }
+
+        /* ── Quiz ── */
+        .quiz-question {
+            background: white;
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 10px rgba(0, 30, 50, 0.06);
+            border: 1px solid #dce8f0;
+            border-left: 6px solid #1a6a8a;
+            transition: 0.15s;
+        }
+        .quiz-question .q-text {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #0a2a3a;
+        }
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .quiz-option {
+            background: #e8f0f6;
+            border-radius: 40px;
+            padding: 8px 22px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+            color: #0a2a3a;
+            border: 2px solid transparent;
+            user-select: none;
+        }
+        .quiz-option:hover {
+            background: #d0dce6;
+            transform: translateY(-1px);
+        }
+        .quiz-option.correct {
+            background: #c6e0c2;
+            border-color: #2d7a2d;
+            color: #1a4a1a;
+        }
+        .quiz-option.wrong {
+            background: #f8d7da;
+            border-color: #b02a37;
+            color: #721c24;
+        }
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .feedback-msg {
+            margin-top: 8px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .feedback-msg.correct {
+            color: #1a6a1a;
+        }
+        .feedback-msg.wrong {
+            color: #b02a37;
+        }
+
+        /* ── Result button & modal ── */
+        .result-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 16px;
+            justify-content: center;
+        }
+        .result-btn {
+            background: #1a6a8a;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #0a5a7a;
+        }
+        .result-btn:hover {
+            background: #0a5a7a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+        .result-btn:active {
+            transform: translateY(0);
+        }
+        .reset-btn {
+            background: #6a7a8a;
+            border-color: #5a6a7a;
+        }
+        .reset-btn:hover {
+            background: #5a6a7a;
+        }
+
+        /* Modal overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(3px);
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-box {
+            background: #f4f8fc;
+            border-radius: 28px;
+            padding: 36px 48px;
+            max-width: 560px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            border: 6px solid #b0c8d8;
+            text-align: center;
+        }
+        .modal-box h2 {
+            font-size: 28px;
+            color: #0a2a3a;
+            margin-bottom: 8px;
+        }
+        .modal-box .score {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a6a8a;
+            margin: 8px 0;
+        }
+        .modal-box .details {
+            font-size: 16px;
+            color: #2a5a6a;
+            margin-bottom: 16px;
+        }
+        .report-box {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border: 2px solid #d0e0ec;
+            text-align: left;
+        }
+        .report-box textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-family: 'Segoe UI', monospace;
+            color: #0a2a3a;
+            resize: none;
+            outline: none;
+            line-height: 1.6;
+            min-height: 120px;
+        }
+        .modal-box .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        .modal-box .actions a,
+        .modal-box .actions button {
+            background: white;
+            border: 1px solid #b0c8d8;
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-weight: 600;
+            color: #0a2a3a;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 16px;
+        }
+        .modal-box .actions a:hover,
+        .modal-box .actions button:hover {
+            background: #d0e0ec;
+        }
+        .modal-box .close-btn {
+            background: #1a6a8a;
+            color: white;
+            border: none;
+        }
+        .modal-box .close-btn:hover {
+            background: #0a5a7a;
+        }
+        .modal-box .copy-btn {
+            background: #4a7a8a;
+            color: white;
+            border: none;
+        }
+        .modal-box .copy-btn:hover {
+            background: #3a6a7a;
+        }
+        .modal-box .tg-btn {
+            background: #0088cc;
+            color: white;
+            border: none;
+        }
+        .modal-box .tg-btn:hover {
+            background: #0077bb;
+        }
+
+        /* ── Navigation ── */
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 48px 22px;
+            background: #d0e0ec;
+            border-top: 4px solid #b0c8d8;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .nav-btn {
+            background: white;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #0a2a3a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #b0c8d8;
+        }
+        .nav-btn:hover {
+            background: #f4f8fc;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+        }
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #b0c8d8;
+            transition: 0.2s;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #1a6a8a;
+            width: 28px;
+            border-radius: 20px;
+        }
+        .slide-counter {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a4a5a;
+            background: white;
+            padding: 4px 16px;
+            border-radius: 30px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            border: 1px solid #b0c8d8;
+        }
+
+        .text-muted {
+            color: #3a6a7a;
+            font-size: 15px;
+        }
+        .badge {
+            background: #d0e0ec;
+            border-radius: 40px;
+            padding: 2px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a4a5a;
+            border: 1px solid #b0c8d8;
+        }
+        .divider {
+            height: 2px;
+            background: #d0e0ec;
+            margin: 18px 0 16px;
+            border-radius: 10px;
+            border-bottom: 1px dashed #b0c8d8;
+        }
+        .medical-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            color: #1a6a8a;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin: 10px 0 14px;
+        }
+        .medical-divider span {
+            font-size: 20px;
+        }
+        .medical-divider::before,
+        .medical-divider::after {
+            content: "◆ ◆ ◆";
+            color: #b0c8d8;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        @media (max-width: 780px) {
+            .slide {
+                padding: 28px 20px 20px;
+            }
+            .nav-bar {
+                padding: 12px 20px 18px;
+            }
+            .slide-title {
+                font-size: 22px;
+            }
+            .vocab-table {
+                grid-template-columns: 1fr;
+            }
+            .vocab-ru {
+                white-space: normal;
+            }
+            .quiz-options {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .modal-box {
+                padding: 28px 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .slide-title span {
+                display: block;
+                margin-left: 0;
+                margin-top: 4px;
+                width: fit-content;
+            }
+            .nav-btn {
+                padding: 6px 16px;
+                font-size: 13px;
+            }
+            .presentation {
+                border-width: 4px;
+            }
+            .result-btn {
+                padding: 10px 20px;
+                font-size: 16px;
+            }
+            .modal-box .actions a,
+            .modal-box .actions button {
+                padding: 8px 16px;
+                font-size: 14px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation">
+
+        <div class="slides-wrapper">
+
+            <!-- ─── SLIDE 0: TITLE ─── -->
+            <div class="slide active" data-slide="0">
+                <div class="slide-header">
+                    <div class="slide-title">📘 Homework <span>Hospitals &amp; Insurance</span></div>
+                </div>
+                <div class="slide-content">
+                    <p style="font-size:20px; font-weight:500; color:#0a2a3a;">Revise the <strong>medical and insurance</strong> vocabulary from today's lesson.</p>
+                    <div class="medical-divider"><span>💊</span> stay healthy <span>🩺</span></div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0;">
+                        <div style="background:white; border-radius:18px; padding:20px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.04); border:1px solid #dce8f0;">
+                            <div style="font-size:36px; margin-bottom:6px;">📚</div>
+                            <div style="font-weight:700; color:#0a2a3a;">Task 1</div>
+                            <div style="font-size:16px; color:#2a5a6a;">Learn all the words with Russian translations.</div>
+                        </div>
+                        <div style="background:white; border-radius:18px; padding:20px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.04); border:1px solid #dce8f0;">
+                            <div style="font-size:36px; margin-bottom:6px;">✏️</div>
+                            <div style="font-weight:700; color:#0a2a3a;">Task 2</div>
+                            <div style="font-size:16px; color:#2a5a6a;">Choose the right word (16 questions).</div>
+                        </div>
+                    </div>
+                    <p class="text-muted">Use the arrows or dots to navigate. Good luck!</p>
+                </div>
+            </div>
+
+            <!-- ─── SLIDE 1: TASK 1 – VOCABULARY LIST ─── -->
+            <div class="slide" data-slide="1">
+                <div class="slide-header">
+                    <div class="slide-title">📚 Task 1 <span>Vocabulary</span></div>
+                </div>
+                <div class="slide-content">
+                    <p><strong>Study the following words and phrases.</strong> Learn the Russian equivalents.</p>
+
+                    <div class="vocab-section">
+                        <h3>🏥 People &amp; Places</h3>
+                        <div class="vocab-table">
+                            <div class="vocab-row"><span class="vocab-en">hospital</span><span class="vocab-ru">больница</span></div>
+                            <div class="vocab-row"><span class="vocab-en">clinic</span><span class="vocab-ru">клиника</span></div>
+                            <div class="vocab-row"><span class="vocab-en">doctor / physician</span><span class="vocab-ru">врач</span></div>
+                            <div class="vocab-row"><span class="vocab-en">nurse</span><span class="vocab-ru">медсестра</span></div>
+                            <div class="vocab-row"><span class="vocab-en">patient</span><span class="vocab-ru">пациент</span></div>
+                            <div class="vocab-row"><span class="vocab-en">pharmacy / chemist</span><span class="vocab-ru">аптека</span></div>
+                            <div class="vocab-row"><span class="vocab-en">ambulance</span><span class="vocab-ru">скорая помощь</span></div>
+                        </div>
+                    </div>
+
+                    <div class="vocab-section">
+                        <h3>🩺 Medical Terms &amp; Symptoms</h3>
+                        <div class="vocab-table">
+                            <div class="vocab-row"><span class="vocab-en">appointment</span><span class="vocab-ru">запись (к врачу)</span></div>
+                            <div class="vocab-row"><span class="vocab-en">prescription</span><span class="vocab-ru">рецепт</span></div>
+                            <div class="vocab-row"><span class="vocab-en">symptoms</span><span class="vocab-ru">симптомы</span></div>
+                            <div class="vocab-row"><span class="vocab-en">diagnosis</span><span class="vocab-ru">диагноз</span></div>
+                            <div class="vocab-row"><span class="vocab-en">treatment</span><span class="vocab-ru">лечение</span></div>
+                            <div class="vocab-row"><span class="vocab-en">emergency</span><span class="vocab-ru">неотложная помощь</span></div>
+                            <div class="vocab-row"><span class="vocab-en">allergic reaction</span><span class="vocab-ru">аллергическая реакция</span></div>
+                            <div class="vocab-row"><span class="vocab-en">sharp pain</span><span class="vocab-ru">острая боль</span></div>
+                            <div class="vocab-row"><span class="vocab-en">dull pain</span><span class="vocab-ru">тупая боль</span></div>
+                            <div class="vocab-row"><span class="vocab-en">dizziness</span><span class="vocab-ru">головокружение</span></div>
+                            <div class="vocab-row"><span class="vocab-en">nausea</span><span class="vocab-ru">тошнота</span></div>
+                            <div class="vocab-row"><span class="vocab-en">blurred consciousness</span><span class="vocab-ru">размытое сознание</span></div>
+                            <div class="vocab-row"><span class="vocab-en">palpitations (racing heart)</span><span class="vocab-ru">учащённое сердце</span></div>
+                            <div class="vocab-row"><span class="vocab-en">vision darkening</span><span class="vocab-ru">темнеет в глазах</span></div>
+                            <div class="vocab-row"><span class="vocab-en">relieve (pain)</span><span class="vocab-ru">облегчать (боль)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="vocab-section">
+                        <h3>🧬 Diagnostic Tests</h3>
+                        <div class="vocab-table">
+                            <div class="vocab-row"><span class="vocab-en">MRI</span><span class="vocab-ru">МРТ</span></div>
+                            <div class="vocab-row"><span class="vocab-en">CT scan</span><span class="vocab-ru">КТ</span></div>
+                            <div class="vocab-row"><span class="vocab-en">ultrasound</span><span class="vocab-ru">УЗИ</span></div>
+                            <div class="vocab-row"><span class="vocab-en">X-ray</span><span class="vocab-ru">рентген</span></div>
+                        </div>
+                    </div>
+
+                    <div class="vocab-section">
+                        <h3>❤️ Organs</h3>
+                        <div class="vocab-table">
+                            <div class="vocab-row"><span class="vocab-en">heart</span><span class="vocab-ru">сердце</span></div>
+                            <div class="vocab-row"><span class="vocab-en">lungs</span><span class="vocab-ru">лёгкие</span></div>
+                            <div class="vocab-row"><span class="vocab-en">liver</span><span class="vocab-ru">печень</span></div>
+                            <div class="vocab-row"><span class="vocab-en">kidneys</span><span class="vocab-ru">почки</span></div>
+                            <div class="vocab-row"><span class="vocab-en">stomach</span><span class="vocab-ru">желудок</span></div>
+                            <div class="vocab-row"><span class="vocab-en">brain</span><span class="vocab-ru">мозг</span></div>
+                        </div>
+                    </div>
+
+                    <div class="vocab-section">
+                        <h3>📋 Insurance &amp; Procedures</h3>
+                        <div class="vocab-table">
+                            <div class="vocab-row"><span class="vocab-en">insurance</span><span class="vocab-ru">страховка</span></div>
+                            <div class="vocab-row"><span class="vocab-en">policy</span><span class="vocab-ru">полис</span></div>
+                            <div class="vocab-row"><span class="vocab-en">coverage</span><span class="vocab-ru">покрытие (страховое)</span></div>
+                            <div class="vocab-row"><span class="vocab-en">claim</span><span class="vocab-ru">претензия / требование</span></div>
+                            <div class="vocab-row"><span class="vocab-en">deductible</span><span class="vocab-ru">франшиза</span></div>
+                            <div class="vocab-row"><span class="vocab-en">reimbursement</span><span class="vocab-ru">возмещение (расходов)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="vocab-section">
+                        <h3>➕ Useful Phrases (new)</h3>
+                        <div class="vocab-table">
+                            <div class="vocab-row"><span class="vocab-en">fill in the form</span><span class="vocab-ru">заполнить форму</span></div>
+                            <div class="vocab-row"><span class="vocab-en">provide the documents</span><span class="vocab-ru">предоставить документы</span></div>
+                            <div class="vocab-row"><span class="vocab-en">submit the papers</span><span class="vocab-ru">подать документы</span></div>
+                            <div class="vocab-row"><span class="vocab-en">I need to see a doctor.</span><span class="vocab-ru">Мне нужно к врачу.</span></div>
+                            <div class="vocab-row"><span class="vocab-en">I have a headache / fever.</span><span class="vocab-ru">У меня болит голова / температура.</span></div>
+                            <div class="vocab-row"><span class="vocab-en">Do you have insurance?</span><span class="vocab-ru">У вас есть страховка?</span></div>
+                            <div class="vocab-row"><span class="vocab-en">Is this covered by insurance?</span><span class="vocab-ru">Это покрывается страховкой?</span></div>
+                            <div class="vocab-row"><span class="vocab-en">I need to fill a prescription.</span><span class="vocab-ru">Мне нужно получить лекарство по рецепту.</span></div>
+                        </div>
+                    </div>
+
+                    <p class="text-muted" style="margin-top:10px;">💡 <em>Tip:</em> Cover one column and try to recall the translation. Practice saying the words out loud.</p>
+                </div>
+            </div>
+
+            <!-- ─── SLIDE 2: TASK 2 – CHOOSE THE RIGHT WORD ─── -->
+            <div class="slide" data-slide="2">
+                <div class="slide-header">
+                    <div class="slide-title">✏️ Task 2 <span>Choose the right word</span></div>
+                </div>
+                <div class="slide-content">
+                    <p><strong>Select the correct word to complete each sentence.</strong> Click on an option to check.</p>
+
+                    <!-- Q1 -->
+                    <div class="quiz-question" id="q1">
+                        <div class="q-text">1. You go to a __________ for emergency treatment.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">clinic</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q1')">hospital</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">pharmacy</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="quiz-question" id="q2">
+                        <div class="q-text">2. The doctor gives you a __________ to get medicine.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">diagnosis</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q2')">prescription</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">policy</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="quiz-question" id="q3">
+                        <div class="q-text">3. The money you get back from insurance for medical costs is called __________.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">deductible</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">claim</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q3')">reimbursement</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="quiz-question" id="q4">
+                        <div class="q-text">4. You need to __________ this form with your personal details.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">submit</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q4')">fill in</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">provide</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="quiz-question" id="q5">
+                        <div class="q-text">5. You have to __________ your ID and insurance card to the receptionist.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q5')">submit</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q5')">provide</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q5')">fill in</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="quiz-question" id="q6">
+                        <div class="q-text">6. After filling in the form, you must __________ it to the office.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q6')">submit</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q6')">provide</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q6')">fill in</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="quiz-question" id="q7">
+                        <div class="q-text">7. The person who treats you in the hospital is a __________.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q7')">nurse</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q7')">doctor</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q7')">patient</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="quiz-question" id="q8">
+                        <div class="q-text">8. If your body reacts badly to a medicine, you have an __________.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q8')">emergency</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q8')">symptom</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q8')">allergic reaction</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="quiz-question" id="q9">
+                        <div class="q-text">9. You need to __________ before you can see the doctor.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q9')">fill a prescription</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q9')">make an appointment</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q9')">submit a claim</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="quiz-question" id="q10">
+                        <div class="q-text">10. Your insurance contract is called a __________.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q10')">coverage</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q10')">claim</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q10')">policy</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="quiz-question" id="q11">
+                        <div class="q-text">11. The amount you pay before insurance covers the rest is the __________.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q11')">reimbursement</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q11')">deductible</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q11')">coverage</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q12 -->
+                    <div class="quiz-question" id="q12">
+                        <div class="q-text">12. You go to a __________ to buy medicine.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q12')">clinic</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q12')">hospital</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q12')">pharmacy</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q13 – NEW: sharp pain -->
+                    <div class="quiz-question" id="q13">
+                        <div class="q-text">13. A sudden, intense pain is called __________.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q13')">sharp pain</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q13')">dull pain</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q13')">nausea</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q14 – NEW: dizziness -->
+                    <div class="quiz-question" id="q14">
+                        <div class="q-text">14. If you feel like the room is spinning, you have __________.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q14')">nausea</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q14')">dizziness</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q14')">blurred consciousness</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q15 – NEW: ultrasound -->
+                    <div class="quiz-question" id="q15">
+                        <div class="q-text">15. The doctor uses __________ to see inside your body with sound waves.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q15')">X-ray</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q15')">MRI</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q15')">ultrasound</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- Q16 – NEW: ambulance -->
+                    <div class="quiz-question" id="q16">
+                        <div class="q-text">16. You call an __________ in a medical emergency.</div>
+                        <div class="quiz-options">
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q16')">insurance</span>
+                            <span class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q16')">ambulance</span>
+                            <span class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q16')">treatment</span>
+                        </div>
+                        <div class="feedback-msg"></div>
+                    </div>
+
+                    <!-- ── Result area ── -->
+                    <div class="result-area">
+                        <button class="result-btn" onclick="sendResults()">📧 Show &amp; Send Results</button>
+                        <button class="result-btn reset-btn" onclick="resetQuiz()">🔄 Reset Quiz</button>
+                    </div>
+                    <p class="text-muted" style="margin-top:10px;">👆 Click "Show &amp; Send Results" to generate a report for Telegram.</p>
+                </div>
+            </div>
+
+        </div><!-- /slides-wrapper -->
+
+        <!-- ═══ MODAL ═══ -->
+        <div class="modal-overlay" id="resultModal">
+            <div class="modal-box">
+                <h2>📊 Your Results</h2>
+                <div class="score" id="scoreDisplay">0 / 16</div>
+                <div class="details" id="detailsDisplay">You answered X out of 16 questions correctly.</div>
+
+                <!-- Report box for Telegram -->
+                <div class="report-box">
+                    <textarea id="reportText" readonly rows="5"></textarea>
+                </div>
+
+                <div class="actions">
+                    <button class="copy-btn" onclick="copyReport()">📋 Copy Report</button>
+                    <a href="#" id="telegramLink" target="_blank" class="tg-btn">📱 Send to Telegram</a>
+                    <button class="close-btn" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ NAVIGATION ═══ -->
+        <div class="nav-bar">
+            <button class="nav-btn" id="prevBtn" disabled>◀ Back</button>
+
+            <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                <div class="dots" id="dotsContainer"></div>
+                <span class="slide-counter" id="slideCounter">1 / 3</span>
+            </div>
+
+            <button class="nav-btn" id="nextBtn">Next ▶</button>
+        </div>
+
+    </div><!-- /presentation -->
+
+    <script>
+        // ── Slide navigation ──
+        const slides = document.querySelectorAll('.slide');
+        let current = 0;
+        const total = slides.length;
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const slideCounter = document.getElementById('slideCounter');
+
+        // Build dots
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.dataset.index = i;
+            dot.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(dot);
+        }
+        const dots = dotsContainer.querySelectorAll('.dot');
+
+        function goTo(index) {
+            if (index < 0) index = 0;
+            if (index >= total) index = total - 1;
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === index);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+            });
+            current = index;
+            slideCounter.textContent = (current + 1) + ' / ' + total;
+            prevBtn.disabled = current === 0;
+            nextBtn.disabled = current === total - 1;
+        }
+
+        function next() { if (current < total - 1) goTo(current + 1); }
+
+        function prev() { if (current > 0) goTo(current - 1); }
+
+        prevBtn.addEventListener('click', prev);
+        nextBtn.addEventListener('click', next);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault();
+                next(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault();
+                prev(); }
+        });
+
+        // ── Quiz logic ──
+        function checkAnswer(el, questionId) {
+            const container = document.getElementById(questionId);
+            const options = container.querySelectorAll('.quiz-option');
+            const feedback = container.querySelector('.feedback-msg');
+
+            if (container.dataset.answered === 'true') return;
+
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            const isCorrect = el.dataset.correct === 'true';
+            if (isCorrect) {
+                el.classList.add('correct');
+                feedback.textContent = '✅ Correct! Well done.';
+                feedback.className = 'feedback-msg correct';
+            } else {
+                el.classList.add('wrong');
+                options.forEach(opt => {
+                    if (opt.dataset.correct === 'true') opt.classList.add('correct');
+                });
+                feedback.textContent = '❌ Not quite. The correct answer is highlighted.';
+                feedback.className = 'feedback-msg wrong';
+            }
+            container.dataset.answered = 'true';
+        }
+
+        // ── Reset Quiz ──
+        function resetQuiz() {
+            const questions = document.querySelectorAll('.quiz-question');
+            questions.forEach(q => {
+                const options = q.querySelectorAll('.quiz-option');
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'wrong', 'disabled');
+                });
+                const feedback = q.querySelector('.feedback-msg');
+                feedback.textContent = '';
+                feedback.className = 'feedback-msg';
+                q.dataset.answered = 'false';
+            });
+            // Close modal if open
+            closeModal();
+        }
+
+        // ── Send Results (Telegram Report) ──
+        function sendResults() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let totalCorrect = 0;
+            let totalAnswered = 0;
+            const totalQuestions = questions.length;
+
+            questions.forEach(q => {
+                if (q.dataset.answered === 'true') {
+                    totalAnswered++;
+                    const correctOption = q.querySelector('.quiz-option[data-correct="true"]');
+                    if (correctOption && correctOption.classList.contains('correct')) {
+                        totalCorrect++;
+                    }
+                }
+            });
+
+            // Build the report text
+            const percentage = Math.round((totalCorrect / totalQuestions) * 100);
+            const date = new Date().toLocaleString();
+            let reportString =
+                `🏥 Homework: Hospitals & Insurance\n` +
+                `✅ Score: ${totalCorrect} / ${totalQuestions} (${percentage}%)\n` +
+                `📝 Answered: ${totalAnswered} / ${totalQuestions}\n` +
+                `📅 Date: ${date}`;
+
+            // Update modal
+            document.getElementById('scoreDisplay').textContent = `${totalCorrect} / ${totalQuestions}`;
+            document.getElementById('detailsDisplay').textContent =
+                `You answered ${totalAnswered} out of ${totalQuestions} questions. ` +
+                `Your score is ${percentage}%.`;
+
+            // Set the report text
+            document.getElementById('reportText').value = reportString;
+
+            // Set Telegram link (tg://msg?text=...)
+            document.getElementById('telegramLink').href = `tg://msg?text=${encodeURIComponent(reportString)}`;
+
+            document.getElementById('resultModal').classList.add('show');
+        }
+
+        // ── Copy Report to Clipboard ──
+        function copyReport() {
+            const textArea = document.getElementById('reportText');
+            textArea.select();
+            textArea.setSelectionRange(0, 99999); // For mobile
+
+            try {
+                navigator.clipboard.writeText(textArea.value).then(() => {
+                    alert('✅ Report copied to clipboard! You can now paste it in Telegram.');
+                }).catch(() => {
+                    // Fallback for older browsers
+                    document.execCommand('copy');
+                    alert('✅ Report copied to clipboard!');
+                });
+            } catch (e) {
+                // Ultra fallback
+                document.execCommand('copy');
+                alert('✅ Report copied to clipboard!');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('show');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('resultModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ── Touch / swipe ──
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const wrapper = document.querySelector('.slides-wrapper');
+        wrapper.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        wrapper.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) next();
+                else prev();
+            }
+        }, { passive: true });
+
+        goTo(0);
+    </script>
+
+</body>
+</html>
